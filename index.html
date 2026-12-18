@@ -608,17 +608,6 @@
     .pub__figure.is-missing { pointer-events: none; }
     .pub__figure.is-missing::after { display: none; }
 
-    /* Same figure treatment, used inline inside the Research prose so each
-       architecture sits directly under the paragraph that explains it.
-       These are the flagship diagrams, so let width drive and drop the
-       height cap — with a cap, `contain` letterboxed them to ~55% of the
-       column and the panel labels became unreadable. */
-    .research-figure { margin-bottom: 1.9rem; }
-    .research-figure img {
-      max-height: none;
-      width: 100%;
-      height: auto;
-    }
 
     .pub__venue {
       display: inline-block;
@@ -1038,9 +1027,6 @@
 
     @media (max-width: 40rem) {
       .pub__figure img { max-height: 15rem; }
-      /* Comes after the base rule, so restate it or the research figures
-         get letterboxed again on small screens. */
-      .research-figure img { max-height: none; }
       .pub__figure::after { opacity: 1; }
       .pub-compact li { grid-template-columns: 1fr; }
       .news li { grid-template-columns: 1fr; gap: .2rem; }
@@ -1246,18 +1232,11 @@
             been adopted as a benchmark in subsequent NeurIPS work.</p>
           <p>I'm currently extending this toward stronger spatial reasoning in vision–language models at scale.
             <a href="https://arxiv.org/abs/2609.38716" target="_blank" rel="noopener"><em>SpatialCORE</em></a>
-            (under review) targets spatially confident reasoning in large VLMs — pushing past surface-level
+            (ICLR 2027) targets spatially confident reasoning in large VLMs — pushing past surface-level
             description toward predictions that are grounded in visual evidence rather than asserted.</p>
-
-          <a class="pub__figure research-figure" href="img/papers/spatialcore.jpg" target="_blank" rel="noopener"
-             data-placeholder="Add spatialcore.jpg" aria-label="Open the full-size SpatialCORE architecture figure">
-            <img src="img/papers/spatialcore.jpg" loading="lazy"
-                 onerror="var f=this.parentNode; f.classList.add('is-missing'); this.remove();"
-                 alt="SpatialCORE architecture: a policy LVLM answers a grounded spatial question about a driving scene by emitting 2D bounding boxes, a reasoning segment, and a final answer. Each sampled trajectory earns separate spatial, format, and answer rewards that combine into group-relative advantages driving a policy update. Lower panels detail the self-regulating spatial reward, which weighs predicted boxes against pseudo-ground-truth boxes using label similarity and box uncertainty, and the adaptive reward composition that gates the spatial reward on whether the answer was correct.">
-          </a>
           <p>My most recent work,
             <a href="https://arxiv.org/abs/2609.38717" target="_blank" rel="noopener"><em>Soft Spatial Reasoning</em></a>
-            (under review), goes after <em>how</em> these models think. Chain-of-thought makes an LVLM commit to one
+            (ICLR 2027), goes after <em>how</em> these models think. Chain-of-thought makes an LVLM commit to one
             discrete token at every reasoning step, even where the spatial interpretation is still uncertain — and a
             single early mistake then propagates through everything that follows. Instead of committing, the model
             carries a continuous soft state that mixes candidate token embeddings, letting several readings of a scene
@@ -1268,13 +1247,6 @@
             gradient-alignment objective that needs no step-level reasoning supervision. Across spatial benchmarks it
             beats both hard and fixed-soft chain-of-thought on the same backbone.
             <a href="https://github.com/rafiibnsultan/Soft_Spatial_Reasoning" target="_blank" rel="noopener">Code is on GitHub</a>.</p>
-
-          <a class="pub__figure research-figure" href="img/papers/soft-spatial-reasoning.jpg" target="_blank" rel="noopener"
-             data-placeholder="Add soft-spatial-reasoning.jpg" aria-label="Open the full-size Soft Spatial Reasoning architecture figure">
-            <img src="img/papers/soft-spatial-reasoning.jpg" loading="lazy"
-                 onerror="var f=this.parentNode; f.classList.add('is-missing'); this.remove();"
-                 alt="Soft Spatial Reasoning architecture: an LVLM policy answers a spatial question about a dashcam scene across several sampled rollouts, each a chain of continuous soft states rather than discrete tokens, scored by reward and combined into group-relative advantages for a GRPO update. The lower panel details adaptive softness control, where AdaptSoft reads the hidden state and the Shannon entropy of the candidate distribution to set a temperature governing how sharply candidate token embeddings are mixed into the next soft state.">
-          </a>
         </div>
 
         <div class="theme-block">
@@ -1326,6 +1298,44 @@
 
         <ul class="pub-list">
           <li class="pub">
+            <span class="pub__venue">ICLR 2027</span>
+            <div class="pub__title">
+              <a href="https://arxiv.org/abs/2609.38716" target="_blank" rel="noopener">SpatialCORE: Confidence-Aware Grounded Spatial Reasoning in Large Vision–Language Models</a>
+            </div>
+            <div class="pub__authors"><b>Rafi Ibn Sultan</b>, Xiangyu Zhou, Md. Sajid Alam Chowdhury, Chengyin Li, Prashant Khanduri, Marco Brocanelli, Dongxiao Zhu</div>
+            <div class="pub__links">
+              <a class="tag" href="https://arxiv.org/abs/2609.38716" target="_blank" rel="noopener">Paper</a>
+              <a class="tag" href="https://github.com/rafiibnsultan/SpatialCORE" target="_blank" rel="noopener">Code</a>
+              <button class="tag" data-bibtex="spatialcore">BibTeX</button>
+            </div>
+            <a class="pub__figure" href="img/papers/spatialcore.jpg" target="_blank" rel="noopener"
+               data-placeholder="Add spatialcore.jpg" aria-label="Open the full-size SpatialCORE architecture figure">
+              <img src="img/papers/spatialcore.jpg" loading="lazy"
+                   onerror="var f=this.parentNode; f.classList.add('is-missing'); this.remove();"
+                   alt="SpatialCORE architecture: a policy LVLM answers a grounded spatial question about a driving scene by emitting 2D bounding boxes, a reasoning segment, and a final answer. Each sampled trajectory earns separate spatial, format, and answer rewards that combine into group-relative advantages driving a policy update. Lower panels detail the self-regulating spatial reward, which weighs predicted boxes against pseudo-ground-truth boxes using label similarity and box uncertainty, and the adaptive reward composition that gates the spatial reward on whether the answer was correct.">
+            </a>
+          </li>
+
+          <li class="pub">
+            <span class="pub__venue">ICLR 2027</span>
+            <div class="pub__title">
+              <a href="https://arxiv.org/abs/2609.38717" target="_blank" rel="noopener">Soft Spatial Reasoning</a>
+            </div>
+            <div class="pub__authors"><b>Rafi Ibn Sultan</b>, Md. Sajid Alam Chowdhury, Saleh Zare Zade, Chengyin Li, Prashant Khanduri, Marco Brocanelli, Dongxiao Zhu</div>
+            <div class="pub__links">
+              <a class="tag" href="https://arxiv.org/abs/2609.38717" target="_blank" rel="noopener">Paper</a>
+              <a class="tag" href="https://github.com/rafiibnsultan/Soft_Spatial_Reasoning" target="_blank" rel="noopener">Code</a>
+              <button class="tag" data-bibtex="softspatial">BibTeX</button>
+            </div>
+            <a class="pub__figure" href="img/papers/soft-spatial-reasoning.jpg" target="_blank" rel="noopener"
+               data-placeholder="Add soft-spatial-reasoning.jpg" aria-label="Open the full-size Soft Spatial Reasoning architecture figure">
+              <img src="img/papers/soft-spatial-reasoning.jpg" loading="lazy"
+                   onerror="var f=this.parentNode; f.classList.add('is-missing'); this.remove();"
+                   alt="Soft Spatial Reasoning architecture: an LVLM policy answers a spatial question about a dashcam scene across several sampled rollouts, each a chain of continuous soft states rather than discrete tokens, scored by reward and combined into group-relative advantages for a GRPO update. The lower panel details adaptive softness control, where AdaptSoft reads the hidden state and the Shannon entropy of the candidate distribution to set a temperature governing how sharply candidate token embeddings are mixed into the next soft state.">
+            </a>
+          </li>
+
+          <li class="pub">
             <span class="pub__venue">CVPR 2026</span>
             <div class="pub__title">
               <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Ibn_Sultan_WalkGPT_Grounded_Vision-Language_Conversation_with_Depth-Aware_Segmentation_for_Pedestrian_Navigation_CVPR_2026_paper.html" target="_blank" rel="noopener">WalkGPT: Grounded Vision–Language Conversation with Depth-Aware Segmentation for Pedestrian Navigation</a>
@@ -1341,26 +1351,6 @@
               <img src="img/papers/walkgpt.jpg" loading="lazy"
                    onerror="var f=this.parentNode; f.classList.add('is-missing'); this.remove();"
                    alt="WalkGPT framework: a SAM pixel encoder and decoder feed a large language model with LoRA, producing a segmentation mask and a natural-language accessibility assessment. Side panels detail the Multi-Scale Query Projector and the Calibrated Text Projector with region alignment loss.">
-            </a>
-          </li>
-
-          <li class="pub">
-            <span class="pub__venue">ECAI 2025</span>
-            <div class="pub__title">
-              <a href="https://ebooks.iospress.nl/doi/10.3233/FAIA250844" target="_blank" rel="noopener">GeoSAM: Fine-tuning SAM with Multi-Modal Prompts for Mobility Infrastructure Segmentation</a>
-            </div>
-            <div class="pub__authors"><b>Rafi Ibn Sultan</b>, Chengyin Li, Hui Zhu, Prashant Khanduri, Marco Brocanelli, Dongxiao Zhu</div>
-            <div class="pub__links">
-              <a class="tag" href="https://ebooks.iospress.nl/doi/10.3233/FAIA250844" target="_blank" rel="noopener">Paper</a>
-              <a class="tag" href="https://arxiv.org/abs/2311.11319" target="_blank" rel="noopener">arXiv</a>
-              <a class="tag" href="https://github.com/rafiibnsultan/geosam" target="_blank" rel="noopener">Code</a>
-              <button class="tag" data-bibtex="geosam">BibTeX</button>
-            </div>
-            <a class="pub__figure" href="img/papers/geosam.jpg" target="_blank" rel="noopener"
-               data-placeholder="Add geosam.jpg" aria-label="Open the full-size GeoSAM figure">
-              <img src="img/papers/geosam.jpg" loading="lazy"
-                   onerror="var f=this.parentNode; f.classList.add('is-missing'); this.remove();"
-                   alt="GeoSAM pipeline: aerial imagery plus GPT-4 text prompts drive a frozen image encoder and prompt encoder into a tuned mask decoder that predicts infrastructure masks. A second panel shows geo-point generation, extracting foreground and background points from pseudo labels for road and pedestrian infrastructure.">
             </a>
           </li>
 
@@ -1402,10 +1392,48 @@
                    alt="MedPlex training framework: a vision encoder and decoder alongside a text encoder, joined by bidirectional fusion blocks, aligning visual and text embedding spaces through class-level and region-level concept-grounded contrastive losses against a segmentation map and ground truth.">
             </a>
           </li>
+
+          <li class="pub">
+            <span class="pub__venue">ECAI 2025</span>
+            <div class="pub__title">
+              <a href="https://ebooks.iospress.nl/doi/10.3233/FAIA250844" target="_blank" rel="noopener">GeoSAM: Fine-tuning SAM with Multi-Modal Prompts for Mobility Infrastructure Segmentation</a>
+            </div>
+            <div class="pub__authors"><b>Rafi Ibn Sultan</b>, Chengyin Li, Hui Zhu, Prashant Khanduri, Marco Brocanelli, Dongxiao Zhu</div>
+            <div class="pub__links">
+              <a class="tag" href="https://ebooks.iospress.nl/doi/10.3233/FAIA250844" target="_blank" rel="noopener">Paper</a>
+              <a class="tag" href="https://arxiv.org/abs/2311.11319" target="_blank" rel="noopener">arXiv</a>
+              <a class="tag" href="https://github.com/rafiibnsultan/geosam" target="_blank" rel="noopener">Code</a>
+              <button class="tag" data-bibtex="geosam">BibTeX</button>
+            </div>
+            <a class="pub__figure" href="img/papers/geosam.jpg" target="_blank" rel="noopener"
+               data-placeholder="Add geosam.jpg" aria-label="Open the full-size GeoSAM figure">
+              <img src="img/papers/geosam.jpg" loading="lazy"
+                   onerror="var f=this.parentNode; f.classList.add('is-missing'); this.remove();"
+                   alt="GeoSAM pipeline: aerial imagery plus GPT-4 text prompts drive a frozen image encoder and prompt encoder into a tuned mask decoder that predicts infrastructure masks. A second panel shows geo-point generation, extracting foreground and background points from pseudo labels for road and pedestrian infrastructure.">
+            </a>
+          </li>
         </ul>
 
         <h3 class="subhead">All Peer-Reviewed Publications</h3>
         <ul class="pub-compact">
+          <li>
+            <div>
+              <div class="pub-compact__title">
+                <a href="https://arxiv.org/abs/2609.38716" target="_blank" rel="noopener">SpatialCORE: Confidence-Aware Grounded Spatial Reasoning in Large Vision–Language Models</a>
+              </div>
+              <div class="pub-compact__authors"><b>Rafi Ibn Sultan</b>, Xiangyu Zhou, Md. Sajid Alam Chowdhury, Chengyin Li, Prashant Khanduri, Marco Brocanelli, Dongxiao Zhu · <a href="https://github.com/rafiibnsultan/SpatialCORE" target="_blank" rel="noopener">code</a></div>
+            </div>
+            <div class="pub-compact__venue">ICLR · 2027</div>
+          </li>
+          <li>
+            <div>
+              <div class="pub-compact__title">
+                <a href="https://arxiv.org/abs/2609.38717" target="_blank" rel="noopener">Soft Spatial Reasoning</a>
+              </div>
+              <div class="pub-compact__authors"><b>Rafi Ibn Sultan</b>, Md. Sajid Alam Chowdhury, Saleh Zare Zade, Chengyin Li, Prashant Khanduri, Marco Brocanelli, Dongxiao Zhu · <a href="https://github.com/rafiibnsultan/Soft_Spatial_Reasoning" target="_blank" rel="noopener">code</a></div>
+            </div>
+            <div class="pub-compact__venue">ICLR · 2027</div>
+          </li>
           <li>
             <div>
               <div class="pub-compact__title">PRIORADAPT: A Design Space for Reliability-Aware Prior Conditioning in Medical Image Segmentation</div>
@@ -1570,26 +1598,8 @@
           </li>
         </ul>
 
-        <h3 class="subhead">Preprints &amp; Under Review</h3>
+        <h3 class="subhead">Preprints</h3>
         <ul class="pub-compact">
-          <li>
-            <div>
-              <div class="pub-compact__title">
-                <a href="https://arxiv.org/abs/2609.38717" target="_blank" rel="noopener">Soft Spatial Reasoning</a>
-              </div>
-              <div class="pub-compact__authors"><b>Rafi Ibn Sultan</b>, Md. Sajid Alam Chowdhury, Saleh Zare Zade, Chengyin Li, Prashant Khanduri, Marco Brocanelli, Dongxiao Zhu · <a href="https://github.com/rafiibnsultan/Soft_Spatial_Reasoning" target="_blank" rel="noopener">code</a></div>
-            </div>
-            <div class="pub-compact__venue">Under review · 2026</div>
-          </li>
-          <li>
-            <div>
-              <div class="pub-compact__title">
-                <a href="https://arxiv.org/abs/2609.38716" target="_blank" rel="noopener">SpatialCORE: Confidence-Aware Grounded Spatial Reasoning in Large Vision–Language Models</a>
-              </div>
-              <div class="pub-compact__authors"><b>Rafi Ibn Sultan</b>, Xiangyu Zhou, Md. Sajid Alam Chowdhury, Chengyin Li, Prashant Khanduri, Marco Brocanelli, Dongxiao Zhu · <a href="https://github.com/rafiibnsultan/SpatialCORE" target="_blank" rel="noopener">code</a></div>
-            </div>
-            <div class="pub-compact__venue">Under review · 2026</div>
-          </li>
           <li>
             <div>
               <div class="pub-compact__title">
@@ -1730,6 +1740,10 @@
         <h2>Recent updates</h2>
 
         <ul class="news" id="newsList">
+          <li>
+            <span class="news__date">Dec 17, 2026</span>
+            <span class="news__body">Both of my spatial reasoning papers have been accepted to <b>ICLR 2027</b>: <b>"SpatialCORE: Confidence-Aware Grounded Spatial Reasoning in Large Vision–Language Models"</b> (<a href="https://arxiv.org/abs/2609.38716" target="_blank" rel="noopener">paper</a>, <a href="https://github.com/rafiibnsultan/SpatialCORE" target="_blank" rel="noopener">code</a>) and <b>"Soft Spatial Reasoning"</b> (<a href="https://arxiv.org/abs/2609.38717" target="_blank" rel="noopener">paper</a>, <a href="https://github.com/rafiibnsultan/Soft_Spatial_Reasoning" target="_blank" rel="noopener">code</a>).</span>
+          </li>
           <li>
             <span class="news__date">Dec 1, 2026</span>
             <span class="news__body">Two co-authored papers have been accepted to <b>AAAI 2027</b>: <b>"PRIORADAPT: A Design Space for Reliability-Aware Prior Conditioning in Medical Image Segmentation"</b> and <b>"Hallucination Mitigation for Large Vision Language Models via Implicit Feature Stabilization."</b></span>
@@ -2123,6 +2137,8 @@
 
       /* ---------- BibTeX copy ---------- */
       var bibtex = {
+        spatialcore: '@inproceedings{sultan2027spatialcore,\n  title     = {SpatialCORE: Confidence-Aware Grounded Spatial Reasoning in Large Vision-Language Models},\n  author    = {Sultan, Rafi Ibn and Zhou, Xiangyu and Chowdhury, Md. Sajid Alam and Li, Chengyin and Khanduri, Prashant and Brocanelli, Marco and Zhu, Dongxiao},\n  booktitle = {International Conference on Learning Representations (ICLR)},\n  year      = {2027}\n}',
+        softspatial: '@inproceedings{sultan2027soft,\n  title     = {Soft Spatial Reasoning},\n  author    = {Sultan, Rafi Ibn and Chowdhury, Md. Sajid Alam and Zare Zade, Saleh and Li, Chengyin and Khanduri, Prashant and Brocanelli, Marco and Zhu, Dongxiao},\n  booktitle = {International Conference on Learning Representations (ICLR)},\n  year      = {2027}\n}',
         walkgpt: '@inproceedings{sultan2026walkgpt,\n  title     = {WalkGPT: Grounded Vision-Language Conversation with Depth-Aware Segmentation for Pedestrian Navigation},\n  author    = {Sultan, Rafi Ibn and Zhu, Hui and Zhou, Xiangyu and Li, Chengyin and Khanduri, Prashant and Brocanelli, Marco and Zhu, Dongxiao},\n  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  year      = {2026}\n}',
         geosam: '@inproceedings{sultan2025geosam,\n  title     = {GeoSAM: Fine-tuning SAM with Multi-Modal Prompts for Mobility Infrastructure Segmentation},\n  author    = {Sultan, Rafi Ibn and Li, Chengyin and Zhu, Hui and Khanduri, Prashant and Brocanelli, Marco and Zhu, Dongxiao},\n  booktitle = {European Conference on Artificial Intelligence (ECAI)},\n  year      = {2025}\n}',
         naunetr: '@article{sultan2026naunetr,\n  title   = {NA-UNETR: A Neighborhood Attention Transformer Network for Enhanced 3D Segmentation of the Left Anterior Descending Artery},\n  author  = {Sultan, Rafi Ibn and others},\n  journal = {Medical Physics},\n  year    = {2026},\n  doi     = {10.1002/mp.70653}\n}',
